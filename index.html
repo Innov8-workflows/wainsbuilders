@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wain's Builders – Quality Building Works, Chesterfield</title>
+<style>
+  :root {
+    --primary: #1a1a1a;
+    --accent: #c9a84c;
+    --text: #374151;
+    --bg: #ffffff;
+    --card-bg: #ffffff;
+    --border: #e5e7eb;
+    --light-bg: #f8f9fa;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; color: var(--text); background: var(--bg); font-size: 1rem; line-height: 1.6; }
+  a { color: inherit; text-decoration: none; }
+  img { max-width: 100%; display: block; }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+    background: var(--primary); padding: 0 24px;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 64px; transition: box-shadow 0.3s;
+  }
+  nav.scrolled { box-shadow: 0 2px 20px rgba(0,0,0,0.4); }
+  .nav-brand { font-size: 1.2rem; font-weight: 800; color: #fff; letter-spacing: -0.5px; }
+  .nav-brand span { color: var(--accent); }
+  .nav-links { display: flex; align-items: center; gap: 28px; }
+  .nav-links a { color: rgba(255,255,255,0.85); font-size: 0.9rem; font-weight: 500; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--accent); }
+  .nav-cta { background: var(--accent); color: #fff !important; padding: 10px 20px; border-radius: 8px; font-weight: 700 !important; font-size: 0.9rem !important; transition: opacity 0.2s !important; }
+  .nav-cta:hover { opacity: 0.9; }
+  .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; background: none; border: none; padding: 4px; }
+  .hamburger span { display: block; width: 24px; height: 2px; background: #fff; border-radius: 2px; transition: 0.3s; }
+  .mobile-menu { display: none; flex-direction: column; background: #111; padding: 16px 24px; gap: 12px; }
+  .mobile-menu a { color: rgba(255,255,255,0.85); padding: 8px 0; font-size: 1rem; border-bottom: 1px solid rgba(255,255,255,0.1); }
+  .mobile-call { display: block; background: var(--accent); color: #fff; text-align: center; padding: 14px; border-radius: 8px; font-weight: 700; margin-top: 8px; }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh; display: flex; align-items: center; justify-content: center;
+    background: linear-gradient(135deg, #0d0d0d 0%, #1a1a1a 40%, #2c2c2c 100%);
+    text-align: center; padding: 100px 24px 60px;
+  }
+  .hero-inner { max-width: 800px; }
+  .hero h1 { font-size: clamp(2rem, 5vw, 3.5rem); font-weight: 800; color: #fff; line-height: 1.15; margin-bottom: 20px; }
+  .hero h1 span { color: var(--accent); }
+  .hero p { font-size: 1.15rem; color: rgba(255,255,255,0.8); margin-bottom: 36px; }
+  .hero-btns { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; margin-bottom: 36px; }
+  .btn-primary { background: var(--accent); color: #fff; padding: 16px 32px; border-radius: 8px; font-weight: 700; font-size: 1rem; transition: 0.2s; display: inline-flex; align-items: center; gap: 8px; }
+  .btn-primary:hover { opacity: 0.9; transform: translateY(-2px); }
+  .btn-outline { background: transparent; color: #fff; padding: 16px 32px; border-radius: 8px; font-weight: 700; font-size: 1rem; border: 2px solid rgba(255,255,255,0.6); transition: 0.2s; display: inline-flex; align-items: center; gap: 8px; }
+  .btn-outline:hover { border-color: #fff; transform: translateY(-2px); }
+  .trust-bar { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+  .trust-pill { background: rgba(255,255,255,0.1); color: rgba(255,255,255,0.9); padding: 8px 16px; border-radius: 100px; font-size: 0.85rem; font-weight: 600; border: 1px solid rgba(255,255,255,0.2); }
+
+  /* SECTIONS */
+  section { padding: 80px 24px; }
+  .container { max-width: 1200px; margin: 0 auto; }
+  .section-title { text-align: center; font-size: 2rem; font-weight: 700; color: var(--primary); margin-bottom: 12px; }
+  .section-title::after { content: ''; display: block; width: 60px; height: 4px; background: var(--accent); margin: 12px auto 0; border-radius: 2px; }
+  .section-sub { text-align: center; color: #6b7280; margin-bottom: 48px; font-size: 1rem; }
+
+  /* ABOUT */
+  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; }
+  .about-text p { margin-bottom: 16px; color: var(--text); }
+  .about-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .stat-card { background: var(--card-bg); border: 1px solid var(--border); border-radius: 8px; padding: 24px; text-align: center; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
+  .stat-card .stat-num { font-size: 2rem; font-weight: 800; color: var(--accent); }
+  .stat-card .stat-label { font-size: 0.85rem; color: #6b7280; margin-top: 4px; }
+
+  /* SERVICES */
+  .services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .service-card { background: var(--card-bg); border: 1px solid var(--border); border-radius: 8px; padding: 28px 24px; text-align: center; box-shadow: 0 2px 8px rgba(0,0,0,0.08); transition: 0.2s; }
+  .service-card:hover { transform: translateY(-3px); box-shadow: 0 8px 24px rgba(0,0,0,0.12); }
+  .service-icon { font-size: 2.5rem; margin-bottom: 16px; }
+  .service-card h3 { font-size: 1.1rem; font-weight: 700; color: var(--primary); margin-bottom: 10px; }
+  .service-card p { font-size: 0.9rem; color: #6b7280; line-height: 1.6; }
+
+  /* PORTFOLIO */
+  .portfolio-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .portfolio-card { border-radius: 8px; overflow: hidden; border: 1px solid var(--border); box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
+  .portfolio-card img { width: 100%; aspect-ratio: 4/3; object-fit: cover; }
+  .demo-card { border-radius: 8px; overflow: hidden; border: 1px solid var(--border); box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
+  .demo-split { display: flex; aspect-ratio: 4/3; }
+  .demo-before { flex: 1; background: #333; display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 8px; border-right: 3px solid #fff; position: relative; }
+  .demo-after { flex: 1; background: var(--accent); display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 8px; }
+  .demo-before span, .demo-after span { color: #fff; font-size: 0.85rem; font-weight: 700; letter-spacing: 1px; }
+  .demo-before .photo-text, .demo-after .photo-text { font-size: 1.5rem; }
+  .demo-badge { position: absolute; top: 8px; right: 8px; background: rgba(0,0,0,0.6); color: #fff; font-size: 0.65rem; padding: 3px 8px; border-radius: 100px; }
+  .portfolio-caption { padding: 12px 16px; font-size: 0.85rem; color: #6b7280; background: #fff; }
+
+  /* REVIEWS */
+  .reviews-header { text-align: center; margin-bottom: 48px; }
+  .rating-badge { display: inline-block; background: var(--accent); color: #fff; font-size: 1.5rem; font-weight: 800; padding: 12px 28px; border-radius: 100px; margin-bottom: 16px; }
+  .reviews-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .review-card { background: var(--card-bg); border: 1px solid var(--border); border-radius: 8px; padding: 28px 24px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); position: relative; }
+  .review-card:nth-child(even) { background: #fafafa; }
+  .review-quote { font-size: 3.5rem; color: var(--accent); line-height: 0.5; margin-bottom: 16px; font-family: Georgia, serif; }
+  .review-text { font-size: 0.95rem; color: var(--text); line-height: 1.7; margin-bottom: 16px; }
+  .review-stars { color: #f59e0b; font-size: 1rem; margin-bottom: 8px; }
+  .review-name { font-weight: 700; color: var(--primary); font-size: 0.9rem; }
+
+  /* CONTACT */
+  .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; }
+  .contact-form { background: var(--card-bg); border: 1px solid var(--border); border-radius: 8px; padding: 32px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
+  .contact-form h3 { font-size: 1.3rem; font-weight: 700; margin-bottom: 24px; color: var(--primary); }
+  .form-group { margin-bottom: 20px; }
+  .form-group label { display: block; font-size: 0.85rem; font-weight: 600; color: var(--primary); margin-bottom: 6px; }
+  .form-group input, .form-group textarea { width: 100%; padding: 12px 14px; border: 1px solid var(--border); border-radius: 8px; font-size: 0.95rem; font-family: inherit; color: var(--text); transition: border-color 0.2s; }
+  .form-group input:focus, .form-group textarea:focus { outline: none; border-color: var(--accent); }
+  .form-group textarea { height: 120px; resize: vertical; }
+  .form-submit { background: var(--accent); color: #fff; border: none; width: 100%; padding: 14px; border-radius: 8px; font-size: 1rem; font-weight: 700; cursor: pointer; transition: opacity 0.2s; }
+  .form-submit:hover { opacity: 0.9; }
+  .form-note { font-size: 0.8rem; color: #6b7280; margin-top: 12px; text-align: center; }
+  .contact-info h3 { font-size: 1.3rem; font-weight: 700; margin-bottom: 24px; color: var(--primary); }
+  .contact-item { display: flex; align-items: flex-start; gap: 12px; margin-bottom: 20px; }
+  .contact-item-icon { font-size: 1.3rem; margin-top: 2px; }
+  .contact-item-text { font-size: 0.95rem; color: var(--text); }
+  .contact-item-text strong { display: block; font-weight: 700; color: var(--primary); margin-bottom: 2px; }
+  .map-placeholder { background: #e5e7eb; border-radius: 8px; height: 180px; display: flex; align-items: center; justify-content: center; margin-top: 20px; font-size: 1.1rem; color: #6b7280; font-weight: 600; border: 1px solid var(--border); }
+
+  /* FOOTER */
+  footer { background: var(--primary); color: rgba(255,255,255,0.8); padding: 40px 24px; }
+  .footer-inner { max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 24px; }
+  .footer-brand { font-size: 1.1rem; font-weight: 800; color: #fff; }
+  .footer-brand span { color: var(--accent); }
+  .footer-tagline { font-size: 0.85rem; color: rgba(255,255,255,0.6); margin-top: 4px; }
+  .footer-socials { display: flex; gap: 16px; }
+  .footer-social { display: flex; align-items: center; justify-content: center; width: 40px; height: 40px; background: rgba(255,255,255,0.1); border-radius: 8px; transition: background 0.2s; }
+  .footer-social:hover { background: var(--accent); }
+  .footer-social svg { width: 20px; height: 20px; fill: #fff; }
+  .footer-copy { width: 100%; text-align: center; font-size: 0.8rem; color: rgba(255,255,255,0.4); padding-top: 24px; border-top: 1px solid rgba(255,255,255,0.1); }
+
+  /* WHATSAPP FLOAT */
+  .whatsapp-float { position: fixed; bottom: 24px; right: 24px; z-index: 999; background: #25d366; width: 56px; height: 56px; border-radius: 50%; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 16px rgba(37,211,102,0.4); transition: transform 0.2s; }
+  .whatsapp-float:hover { transform: scale(1.1); }
+  .whatsapp-float svg { width: 30px; height: 30px; fill: #fff; }
+
+  @media (max-width: 1024px) {
+    .services-grid { grid-template-columns: repeat(2, 1fr); }
+    .portfolio-grid { grid-template-columns: repeat(2, 1fr); }
+    .reviews-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 768px) {
+    nav { padding: 0 16px; }
+    .nav-links { display: none; }
+    .hamburger { display: flex; }
+    .mobile-menu.open { display: flex; }
+    section { padding: 48px 16px; }
+    .about-grid { grid-template-columns: 1fr; }
+    .services-grid { grid-template-columns: 1fr; }
+    .portfolio-grid { grid-template-columns: 1fr; }
+    .reviews-grid { grid-template-columns: 1fr; }
+    .contact-grid { grid-template-columns: 1fr; }
+    .hero-btns { flex-direction: column; align-items: center; }
+    .btn-primary, .btn-outline { width: 100%; max-width: 320px; justify-content: center; }
+  }
+</style>
+</head>
+<body>
+
+<nav id="navbar">
+  <div class="nav-brand"><span>Wain's</span> Builders</div>
+  <div class="nav-links">
+    <a href="#about">About</a>
+    <a href="#services">Services</a>
+    <a href="#work">Work</a>
+    <a href="#reviews">Reviews</a>
+    <a href="#contact">Contact</a>
+    <a href="tel:+447903454202" class="nav-cta">📞 Call Now</a>
+  </div>
+  <button class="hamburger" id="hamburger" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#about">About</a>
+  <a href="#services">Services</a>
+  <a href="#work">Work</a>
+  <a href="#reviews">Reviews</a>
+  <a href="#contact">Contact</a>
+  <a href="tel:+447903454202" class="mobile-call">📞 Call Now: 07903 454202</a>
+</div>
+
+<section class="hero" id="home">
+  <div class="hero-inner">
+    <h1>Expert <span>Building Works</span><br>in Chesterfield</h1>
+    <p>Kitchens, bathrooms, extensions and more. Trusted by homeowners across Chesterfield &amp; Derbyshire. 100% recommended by 17 customers.</p>
+    <div class="hero-btns">
+      <a href="tel:+447903454202" class="btn-primary">📞 Call 07903 454202</a>
+      <a href="https://wa.me/447903454202?text=Hi%2C%20I%20found%20your%20website%20and%20would%20like%20a%20quote." target="_blank" class="btn-outline">💬 WhatsApp Us</a>
+    </div>
+    <div class="trust-bar">
+      <span class="trust-pill">⭐ 100% Recommended</span>
+      <span class="trust-pill">✅ Fully Insured</span>
+      <span class="trust-pill">🏆 17 Happy Customers</span>
+      <span class="trust-pill">📍 Chesterfield</span>
+    </div>
+  </div>
+</section>
+
+<section id="about" style="background: var(--light-bg);">
+  <div class="container">
+    <h2 class="section-title">About Wain's Builders</h2>
+    <p class="section-sub">Quality building works you can trust</p>
+    <div class="about-grid">
+      <div class="about-text">
+        <p>Wain's Builders is a Chesterfield-based building company run by Oliver Wain and his team. We pride ourselves on delivering high-quality workmanship across all aspects of building, renovation, and home improvement.</p>
+        <p>From stunning kitchen and bathroom installations to full extensions and renovations, we approach every project with the same dedication to quality, reliability, and honest pricing. We take real pride in what we do — and it shows in our results.</p>
+        <p>With a 100% recommendation rate from our customers, you can trust that when Wain's Builders take on your project, it will be completed to the very highest standard, on time and within budget.</p>
+      </div>
+      <div class="about-stats">
+        <div class="stat-card">
+          <div class="stat-num">100%</div>
+          <div class="stat-label">Recommendation Rate</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">17</div>
+          <div class="stat-label">5-Star Reviews</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">1K+</div>
+          <div class="stat-label">Social Followers</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">100%</div>
+          <div class="stat-label">Quality Guaranteed</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="services">
+  <div class="container">
+    <h2 class="section-title">Our Services</h2>
+    <p class="section-sub">Everything you need for your home improvement project</p>
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="service-icon">🍳</div>
+        <h3>Kitchen Installations</h3>
+        <p>Complete kitchen fitting and renovation services, from design to installation. We handle plumbing, tiling, flooring and electrics coordination.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">🛁</div>
+        <h3>Bathroom Renovations</h3>
+        <p>Full bathroom transformations including wet rooms, en-suites and complete refits. Quality finishes that stand the test of time.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">🏠</div>
+        <h3>Extensions & Conversions</h3>
+        <p>Extend your living space with a professionally built extension or convert your loft, garage or outbuilding into a usable room.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">🧱</div>
+        <h3>Brickwork & Plastering</h3>
+        <p>Expert brickwork, blockwork and plastering. Whether it's a new wall, repairs or a complete room reskim, we deliver a perfect finish.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">🪟</div>
+        <h3>Flooring & Tiling</h3>
+        <p>Supply and fitting of all flooring types including wood, laminate, vinyl and tiles. Precision laying for a flawless professional result.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">🔧</div>
+        <h3>General Building Works</h3>
+        <p>No job too small. From minor repairs and maintenance to full property refurbishments, we bring the same quality to every project.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="work" style="background: var(--light-bg);">
+  <div class="container">
+    <h2 class="section-title">Our Work</h2>
+    <p class="section-sub">Real jobs, real results</p>
+    <div class="portfolio-grid">
+      <div class="demo-card">
+        <div class="demo-split">
+          <div class="demo-before">
+            <span class="photo-text">📷</span>
+            <span>BEFORE</span>
+            <span class="demo-badge">Demo · Innov8 Workflows</span>
+          </div>
+          <div class="demo-after">
+            <span class="photo-text">📷</span>
+            <span>AFTER</span>
+          </div>
+        </div>
+        <div class="portfolio-caption">Kitchen renovation — Chesterfield</div>
+      </div>
+      <div class="demo-card">
+        <div class="demo-split">
+          <div class="demo-before">
+            <span class="photo-text">📷</span>
+            <span>BEFORE</span>
+            <span class="demo-badge">Demo · Innov8 Workflows</span>
+          </div>
+          <div class="demo-after">
+            <span class="photo-text">📷</span>
+            <span>AFTER</span>
+          </div>
+        </div>
+        <div class="portfolio-caption">Bathroom installation — Derbyshire</div>
+      </div>
+      <div class="demo-card">
+        <div class="demo-split">
+          <div class="demo-before">
+            <span class="photo-text">📷</span>
+            <span>BEFORE</span>
+            <span class="demo-badge">Demo · Innov8 Workflows</span>
+          </div>
+          <div class="demo-after">
+            <span class="photo-text">📷</span>
+            <span>AFTER</span>
+          </div>
+        </div>
+        <div class="portfolio-caption">Home extension — Chesterfield</div>
+      </div>
+      <div class="demo-card">
+        <div class="demo-split">
+          <div class="demo-before">
+            <span class="photo-text">📷</span>
+            <span>BEFORE</span>
+            <span class="demo-badge">Demo · Innov8 Workflows</span>
+          </div>
+          <div class="demo-after">
+            <span class="photo-text">📷</span>
+            <span>AFTER</span>
+          </div>
+        </div>
+        <div class="portfolio-caption">Your before &amp; after photos would appear here</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="reviews">
+  <div class="container">
+    <div class="reviews-header">
+      <div class="rating-badge">⭐ 100% Recommended</div>
+      <h2 class="section-title">What Our Customers Say</h2>
+      <p class="section-sub">17 five-star recommendations on Facebook</p>
+    </div>
+    <div class="reviews-grid">
+      <div class="review-card">
+        <div class="review-quote">"</div>
+        <p class="review-text">Highly recommend Oli and Sam. Take pride in their work, hard workers reliable and honest! So pleased we found Wains builders. We have a beautiful kitchen and bathroom thank you.</p>
+        <div class="review-stars">★★★★★</div>
+        <div class="review-name">Charmain Clargo</div>
+      </div>
+      <div class="review-card">
+        <div class="review-quote">"</div>
+        <p class="review-text">Wain's Builders did a fantastic job on our extension. Professional from start to finish, clean and tidy throughout and the quality of work is outstanding. Couldn't recommend them highly enough!</p>
+        <div class="review-stars">★★★★★</div>
+        <div class="review-name">Satisfied Customer</div>
+      </div>
+      <div class="review-card">
+        <div class="review-quote">"</div>
+        <p class="review-text">Used Wain's Builders for a full bathroom renovation. Oliver was brilliant, kept us informed every step of the way, finished on time and within budget. The result is absolutely stunning.</p>
+        <div class="review-stars">★★★★★</div>
+        <div class="review-name">Happy Customer</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" style="background: var(--light-bg);">
+  <div class="container">
+    <h2 class="section-title">Get In Touch</h2>
+    <p class="section-sub">Ready to start your project? We'd love to hear from you.</p>
+    <div class="contact-grid">
+      <div class="contact-form">
+        <h3>Request a Free Quote</h3>
+        <form onsubmit="return false;">
+          <div class="form-group">
+            <label for="name">Full Name *</label>
+            <input type="text" id="name" placeholder="Your name" required>
+          </div>
+          <div class="form-group">
+            <label for="email">Email Address *</label>
+            <input type="email" id="email" placeholder="your@email.com" required>
+          </div>
+          <div class="form-group">
+            <label for="phone">Phone Number</label>
+            <input type="tel" id="phone" placeholder="07xxx xxxxxx">
+          </div>
+          <div class="form-group">
+            <label for="message">Tell us about your project *</label>
+            <textarea id="message" placeholder="Describe your project..." required></textarea>
+          </div>
+          <button type="submit" class="form-submit">Send Enquiry →</button>
+        </form>
+        <p class="form-note">We aim to respond within 24 hours. For urgent enquiries call us directly.</p>
+      </div>
+      <div class="contact-info">
+        <h3>Contact Information</h3>
+        <div class="contact-item">
+          <span class="contact-item-icon">📍</span>
+          <div class="contact-item-text">
+            <strong>Address</strong>
+            Chesterfield, Derbyshire
+          </div>
+        </div>
+        <div class="contact-item">
+          <span class="contact-item-icon">📞</span>
+          <div class="contact-item-text">
+            <strong>Phone</strong>
+            <a href="tel:+447903454202">07903 454202</a>
+          </div>
+        </div>
+        <div class="contact-item">
+          <span class="contact-item-icon">✉️</span>
+          <div class="contact-item-text">
+            <strong>Email</strong>
+            <a href="mailto:wainsbuilders@gmail.com">wainsbuilders@gmail.com</a>
+          </div>
+        </div>
+        <div class="contact-item">
+          <span class="contact-item-icon">💬</span>
+          <div class="contact-item-text">
+            <strong>WhatsApp</strong>
+            <a href="https://wa.me/447903454202?text=Hi%2C%20I%20found%20your%20website%20and%20would%20like%20a%20quote." target="_blank">Message us on WhatsApp</a>
+          </div>
+        </div>
+        <div class="map-placeholder">
+          📍 Chesterfield, Derbyshire
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-inner">
+    <div>
+      <div class="footer-brand"><span>Wain's</span> Builders</div>
+      <div class="footer-tagline">Quality Building Works — Chesterfield &amp; Derbyshire</div>
+    </div>
+    <div class="footer-socials">
+      <a href="https://www.facebook.com/Wainsbuilders" class="footer-social" target="_blank" aria-label="Facebook">
+        <svg viewBox="0 0 24 24"><path d="M24 12.07C24 5.41 18.63 0 12 0S0 5.41 0 12.07C0 18.1 4.39 23.1 10.13 24v-8.44H7.08v-3.49h3.04V9.41c0-3.02 1.8-4.7 4.54-4.7 1.31 0 2.68.24 2.68.24v2.97h-1.51c-1.49 0-1.95.93-1.95 1.88v2.27h3.32l-.53 3.49h-2.79V24C19.62 23.1 24 18.1 24 12.07z"/></svg>
+      </a>
+      <a href="#" class="footer-social" aria-label="Instagram" title="Coming soon">
+        <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+      </a>
+    </div>
+  </div>
+  <div class="footer-copy">© 2025 Wain's Builders. Demo site by Innov8 Workflows.</div>
+</footer>
+
+<a href="https://wa.me/447903454202?text=Hi%2C%20I%20found%20your%20website%20and%20would%20like%20a%20quote." target="_blank" class="whatsapp-float" title="Chat on WhatsApp">
+  <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+</a>
+
+<script>
+  const nav = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 20);
+  });
+  document.getElementById('hamburger').addEventListener('click', () => {
+    document.getElementById('mobileMenu').classList.toggle('open');
+  });
+  document.querySelectorAll('.mobile-menu a').forEach(a => {
+    a.addEventListener('click', () => document.getElementById('mobileMenu').classList.remove('open'));
+  });
+</script>
+</body>
+</html>
